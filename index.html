@@ -3,105 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free online typing lessons, keyboard practice and typing speed tests. Learn touch typing from A to Z with KRISHNA TYPE.">
-  <title>KRISHNA TYPE | Learn Typing & Speed Test</title>
+  <meta name="theme-color" content="#030b16">
+  <meta name="description" content="Learn typing from A to Z and test your typing speed with KRISHNA TYPE.">
+  <title>KRISHNA TYPE | Cyber Typing Lab</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <a class="logo" href="#">KRISHNA<span>TYPE</span></a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#learn">Learn</a>
-    <a href="#practice">Practice</a>
-    <a href="#test">Typing Test</a>
-  </nav>
+<div class="water-glow"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html">KRISHNA<span>_TYPE</span></a>
+  <div class="online"><i></i> SYSTEM ONLINE</div>
 </header>
 
-<section class="hero" id="home">
-  <div>
-    <p class="tag">FREE ONLINE TYPING PLATFORM</p>
-    <h1>Master Typing.<br><span>One Key at a Time.</span></h1>
-    <p>Learn keyboard typing from beginner to advanced. Practice daily and improve your typing speed.</p>
-    <a class="btn" href="#learn">Start Learning</a>
-    <a class="btn secondary" href="#test">Test Your Speed</a>
-  </div>
-</section>
+<main class="home">
+  <div class="hero">
+    <div class="eyebrow">[ YOUR PERSONAL TYPING LAB ]</div>
+    <h1>ENTER THE<br><span>CYBER WORLD_</span></h1>
+    <p class="hero-text">
+      Train your fingers. Master your keyboard.
+      Build your typing speed one key at a time.
+    </p>
 
-<section id="learn">
-  <p class="tag">STEP 01</p>
-  <h2>Learn Touch Typing</h2>
-  <p>Choose a keyboard lesson and start learning.</p>
-
-  <div class="lesson-grid">
-    <button data-lesson="home">Home Row <b>ASDF JKL;</b></button>
-    <button data-lesson="top">Top Row <b>QWERTY UIOP</b></button>
-    <button data-lesson="bottom">Bottom Row <b>ZXCVBNM</b></button>
-    <button data-lesson="alphabet">A to Z <b>All Letters</b></button>
-  </div>
-
-  <div class="panel">
-    <h3 id="lessonTitle">Home Row Practice</h3>
-    <p id="lessonDescription">Start with the home row keys.</p>
-    <div id="keyboard" class="keyboard"></div>
-    <p class="target" id="lessonText">a s d f j k l ;</p>
-    <input id="lessonInput" placeholder="Type the letters here..." autocomplete="off">
-    <p id="lessonFeedback">Practice slowly and accurately.</p>
-    <button class="btn" id="nextLesson">Next Practice</button>
-  </div>
-</section>
-
-<section id="practice">
-  <p class="tag">STEP 02</p>
-  <h2>Typing Practice</h2>
-  <p>Practice letters, words and sentences.</p>
-  <div class="tabs">
-    <button data-category="letters">Letters</button>
-    <button data-category="words">Words</button>
-    <button data-category="sentences">Sentences</button>
-  </div>
-  <div class="panel">
-    <p class="target" id="practicePrompt">a s d f j k l</p>
-    <input id="practiceInput" placeholder="Type the text shown above..." autocomplete="off">
-    <p id="practiceFeedback">Start practicing!</p>
-    <button class="btn" id="newPractice">New Practice</button>
-  </div>
-</section>
-
-<section id="test">
-  <p class="tag">STEP 03</p>
-  <h2>Typing Speed Test</h2>
-  <p>Check your WPM, accuracy and errors.</p>
-  <div class="panel">
-    <div class="tabs">
-      <button data-time="15">15 Seconds</button>
-      <button data-time="30">30 Seconds</button>
-      <button data-time="60">60 Seconds</button>
+    <div class="terminal">
+      <div class="terminal-head">
+        <span>KRISHNA TERMINAL</span>
+        <span>● ● ●</span>
+      </div>
+      <div class="terminal-body">
+        <p>&gt; Initializing typing engine...</p>
+        <p>&gt; Keyboard connection established.</p>
+        <p>&gt; <span class="typing-animation">Ready for your next mission_</span></p>
+      </div>
     </div>
-    <div class="stats">
-      <div>TIME <b id="time">15</b></div>
-      <div>WPM <b id="wpm">0</b></div>
-      <div>ACCURACY <b id="accuracy">100%</b></div>
-      <div>ERRORS <b id="errors">0</b></div>
-    </div>
-    <div id="typingText" class="typing-text"></div>
-    <textarea id="typingInput" placeholder="Press Start Test first..." disabled></textarea>
-    <button class="btn" id="startTest">Start Test</button>
-    <button class="btn secondary" id="restartTest">Restart</button>
-    <div id="result" hidden>
-      <h3>Your Result</h3>
-      <p id="resultMessage"></p>
+
+    <div class="home-cards">
+      <a href="learn.html" class="mode-card">
+        <div class="card-icon">⌨</div>
+        <span class="card-label">MISSION 01</span>
+        <h2>LEARN TYPING</h2>
+        <p>Explore keyboard lessons from beginner to advanced.</p>
+        <span class="card-link">ENTER LEARNING LAB →</span>
+      </a>
+
+      <a href="test.html" class="mode-card">
+        <div class="card-icon">◉</div>
+        <span class="card-label">MISSION 02</span>
+        <h2>SPEED TEST</h2>
+        <p>Test your WPM, accuracy and typing performance.</p>
+        <span class="card-link">START SPEED TEST →</span>
+      </a>
     </div>
   </div>
-</section>
+</main>
 
 <footer>
-  <a class="logo" href="#">KRISHNA<span>TYPE</span></a>
-  <p>Learn. Practice. Improve.</p>
-  <p>© 2026 KRISHNA TYPE</p>
+  KRISHNA_TYPE <span> // LEARN • PRACTICE • MASTER</span>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
