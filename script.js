@@ -1,397 +1,627 @@
-// ===================================
-// KRISHNA TYPE - COMPLETE JAVASCRIPT
-// ===================================
+"use strict";
 
-const $ = id => document.getElementById(id);
+/* =====================================
+   KRISHNA TYPE - SHARED DATA
+===================================== */
 
+const $ = selector => document.querySelector(selector);
 
-// ===================================
-// 1. LEARN TYPING LESSONS
-// ===================================
+const alphabetWords = [
+  ["A", "APPLE", "apple"],
+  ["B", "BALL", "ball"],
+  ["C", "CAT", "cat"],
+  ["D", "DOG", "dog"],
+  ["E", "ELEPHANT", "elephant"],
+  ["F", "FISH", "fish"],
+  ["G", "GOAT", "goat"],
+  ["H", "HOUSE", "house"],
+  ["I", "ICE", "ice"],
+  ["J", "JUG", "jug"],
+  ["K", "KITE", "kite"],
+  ["L", "LION", "lion"],
+  ["M", "MANGO", "mango"],
+  ["N", "NEST", "nest"],
+  ["O", "ORANGE", "orange"],
+  ["P", "PARROT", "parrot"],
+  ["Q", "QUEEN", "queen"],
+  ["R", "ROSE", "rose"],
+  ["S", "SUN", "sun"],
+  ["T", "TIGER", "tiger"],
+  ["U", "UMBRELLA", "umbrella"],
+  ["V", "VAN", "van"],
+  ["W", "WATCH", "watch"],
+  ["X", "XYLOPHONE", "xylophone"],
+  ["Y", "YAK", "yak"],
+  ["Z", "ZEBRA", "zebra"]
+];
 
 const lessons = {
+  alphabet: {
+    title: "A-Z ALPHABET",
+    description: "Learn every letter with its word.",
+    exercises: alphabetWords.map(item => item[2])
+  },
+
   home: {
-    title: "Home Row Practice",
-    description: "Place your fingers on the home row keys.",
-    keys: "asdfjkl;",
-    exercises: [
-      "a s d f j k l ;",
-      "asdf jkl;",
-      "aa ss dd ff jj kk ll ;;",
-      "asdf fdsa jkl; ;lkj",
-      "sad dad fall ask"
-    ]
+    title: "HOME ROW",
+    description: "Practice home row keys.",
+    exercises: ["asdf", "jkl;", "asdf jkl;", "ff jj", "dd kk", "ss ll"]
   },
 
   top: {
-    title: "Top Row Practice",
-    description: "Learn the top row keys.",
-    keys: "qwertyuiop",
-    exercises: [
-      "q w e r t y u i o p",
-      "qwer uiop",
-      "qq ww ee rr tt yy uu ii oo pp",
-      "type your words",
-      "power quiet write"
-    ]
+    title: "TOP ROW",
+    description: "Practice top row keys.",
+    exercises: ["qwer", "uiop", "qwerty", "poiuy"]
   },
 
   bottom: {
-    title: "Bottom Row Practice",
-    description: "Practice the bottom row keys.",
-    keys: "zxcvbnm",
+    title: "BOTTOM ROW",
+    description: "Practice bottom row keys.",
+    exercises: ["zxcv", "bnm", "zxcv bnm"]
+  },
+
+  words: {
+    title: "WORD PRACTICE",
+    description: "Practice common words.",
+    exercises: ["cat", "dog", "book", "water", "school", "computer"]
+  },
+
+  sentences: {
+    title: "SENTENCE PRACTICE",
+    description: "Practice sentences.",
     exercises: [
-      "z x c v b n m",
-      "zxcv bnm",
-      "zz xx cc vv bb nn mm",
-      "zoom box van mix",
-      "man can move"
+      "I love learning.",
+      "Practice makes progress.",
+      "Typing is a useful skill."
     ]
   },
 
-  alphabet: {
-    title: "Alphabet Practice",
-    description: "Practice all English alphabet letters.",
-    keys: "abcdefghijklmnopqrstuvwxyz",
-    exercises: [
-      "a b c d e f g h i j",
-      "k l m n o p q r s t",
-      "u v w x y z",
-      "abcdefghijklmnopqrstuvwxyz",
-      "the quick brown fox jumps over the lazy dog"
-    ]
+  numbers: {
+    title: "NUMBER PRACTICE",
+    description: "Practice numbers.",
+    exercises: ["12345", "67890", "2026"]
+  },
+
+  symbols: {
+    title: "SYMBOL PRACTICE",
+    description: "Practice symbols.",
+    exercises: ["!@#$", "%^&*", "()_+"]
   }
 };
 
-let currentLesson = "home";
-let lessonIndex = 0;
 
-function showKeyboard(keys) {
-  const keyboard = $("keyboard");
+/* =====================================
+   LEARNING ENGINE
+===================================== */
 
-  keyboard.innerHTML = [..."qwertyuiopasdfghjkl;zxcvbnm"]
-    .map(key => {
-      const active = keys.includes(key) ? "highlight" : "";
-      return `<span class="key ${active}">${key}</span>`;
-    })
-    .join("");
-}
+function initLearning() {
+  const input = $("#lessonInput");
 
-function loadLesson() {
-  const lesson = lessons[currentLesson];
+  if (!input) return;
 
-  $("lessonTitle").textContent = lesson.title;
-  $("lessonDescription").textContent = lesson.description;
-  $("lessonText").textContent = lesson.exercises[lessonIndex];
+  const title = $("#lessonTitle");
+  const description = $("#lessonDescription");
+  const targetLetter = $("#targetLetter");
+  const targetWord = $("#targetWord");
+  const wordMeaning = $("#wordMeaning");
+  const progressText = $("#progressText");
+  const progressBar = $("#progressBar");
+  const preview = $("#typedPreview");
+  const feedback = $("#feedback");
 
-  $("lessonInput").value = "";
-  $("lessonFeedback").textContent = "Practice slowly and accurately.";
-  $("lessonFeedback").style.color = "#94a3b8";
+  const correctCount = $("#correctCount");
+  const errorCount = $("#errorCount");
+  const accuracy = $("#accuracy");
 
-  showKeyboard(lesson.keys);
-}
+  const nextButton = $("#nextExercise");
+  const restartButton = $("#restartLesson");
 
-document.querySelectorAll("[data-lesson]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("[data-lesson]").forEach(item => {
-      item.classList.remove("active");
-    });
+  const params = new URLSearchParams(window.location.search);
+  const requestedType = params.get("type") || "alphabet";
+  const lesson = lessons[requestedType] || lessons.alphabet;
 
-    button.classList.add("active");
+  const isAlphabet = requestedType === "alphabet" ||
+    !lessons[requestedType];
 
-    currentLesson = button.dataset.lesson;
-    lessonIndex = 0;
+  const exercises = lesson.exercises;
 
-    loadLesson();
-  });
-});
+  let index = 0;
+  let completed = 0;
+  let advanceTimer = null;
+  let locked = false;
 
-$("lessonInput").addEventListener("input", () => {
-  const expected = $("lessonText").textContent;
-  const typed = $("lessonInput").value;
+  if (title) title.textContent = lesson.title;
+  if (description) description.textContent = lesson.description;
 
-  if (typed === expected) {
-    $("lessonFeedback").textContent =
-      "Excellent! Lesson completed successfully.";
-
-    $("lessonFeedback").style.color = "#4ade80";
-  } else if (expected.startsWith(typed)) {
-    $("lessonFeedback").textContent = "Correct! Keep going.";
-    $("lessonFeedback").style.color = "#38bdf8";
-  } else {
-    $("lessonFeedback").textContent =
-      "Some letters are incorrect. Check your typing.";
-
-    $("lessonFeedback").style.color = "#fb7185";
+  function getTarget() {
+    return exercises[index] || "";
   }
-});
 
-$("nextLesson").addEventListener("click", () => {
-  const exercises = lessons[currentLesson].exercises;
+  function updateProgress() {
+    const total = exercises.length;
 
-  lessonIndex = (lessonIndex + 1) % exercises.length;
-
-  loadLesson();
-});
-
-loadLesson();
-
-
-// ===================================
-// 2. TYPING PRACTICE
-// ===================================
-
-const practiceData = {
-  letters: [
-    "a s d f j k l",
-    "q w e r t y u i o p",
-    "z x c v b n m",
-    "asdf jkl; qwer uiop",
-    "abcdefghijklmnopqrstuvwxyz"
-  ],
-
-  words: [
-    "apple banana orange",
-    "keyboard computer screen",
-    "practice improve learning",
-    "school student education",
-    "typing speed accuracy",
-    "technology internet website"
-  ],
-
-  sentences: [
-    "I am learning typing.",
-    "Practice makes progress.",
-    "Typing improves with time.",
-    "Accuracy is more important than speed.",
-    "I will practice every day.",
-    "Learning new skills builds confidence."
-  ]
-};
-
-let practiceCategory = "letters";
-
-function newPractice() {
-  const items = practiceData[practiceCategory];
-
-  const random = Math.floor(Math.random() * items.length);
-
-  $("practicePrompt").textContent = items[random];
-  $("practiceInput").value = "";
-
-  $("practiceFeedback").textContent =
-    "Start typing the text shown above.";
-
-  $("practiceFeedback").style.color = "#94a3b8";
-}
-
-document.querySelectorAll("[data-category]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("[data-category]").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    practiceCategory = button.dataset.category;
-
-    newPractice();
-  });
-});
-
-$("newPractice").addEventListener("click", newPractice);
-
-$("practiceInput").addEventListener("input", () => {
-  const expected = $("practicePrompt").textContent;
-  const typed = $("practiceInput").value;
-
-  if (typed === expected) {
-    $("practiceFeedback").textContent =
-      "Perfect! Practice completed.";
-
-    $("practiceFeedback").style.color = "#4ade80";
-  } else if (expected.startsWith(typed)) {
-    $("practiceFeedback").textContent = "Correct! Keep typing.";
-    $("practiceFeedback").style.color = "#38bdf8";
-  } else {
-    $("practiceFeedback").textContent =
-      "Check your typing and try again.";
-
-    $("practiceFeedback").style.color = "#fb7185";
-  }
-});
-
-newPractice();
-
-
-// ===================================
-// 3. TYPING SPEED TEST
-// ===================================
-
-const passages = [
-  "Learning to type is an important computer skill. Practice every day to improve your speed and accuracy.",
-
-  "Technology makes our lives easier. Computers help us learn, communicate, create and solve many problems.",
-
-  "A good typist focuses on accuracy before speed. Regular practice builds confidence and improves performance.",
-
-  "Every new skill takes time and effort. Keep practicing and never stop learning new things.",
-
-  "Typing is useful for students, developers and professionals. Good typing skills save time and increase productivity."
-];
-
-let duration = 15;
-let timeLeft = duration;
-let timer = null;
-let started = false;
-let passage = "";
-
-function getPassage() {
-  return passages[Math.floor(Math.random() * passages.length)];
-}
-
-function renderText(typed = "") {
-  $("typingText").innerHTML = [...passage].map((char, index) => {
-    let className = "";
-
-    if (index < typed.length) {
-      className = typed[index] === char ? "correct" : "incorrect";
-    } else if (index === typed.length) {
-      className = "current";
+    if (progressText) {
+      progressText.textContent = completed + " / " + total;
     }
 
-    return `<span class="${className}">${char === " " ? "&nbsp;" : char}</span>`;
-  }).join("");
-}
+    if (progressBar) {
+      progressBar.style.width =
+        (completed / total * 100) + "%";
+    }
+  }
 
-function updateStats() {
-  const typed = $("typingInput").value;
+  function updateStats(typed) {
+    const target = getTarget();
 
-  let correct = 0;
-  let errors = 0;
+    let correct = 0;
+    let errors = 0;
 
-  for (let i = 0; i < typed.length; i++) {
-    if (typed[i] === passage[i]) {
-      correct++;
+    for (let i = 0; i < typed.length; i++) {
+      if (typed[i] === target[i]) {
+        correct++;
+      } else {
+        errors++;
+      }
+    }
+
+    if (correctCount) correctCount.textContent = correct;
+    if (errorCount) errorCount.textContent = errors;
+
+    const total = correct + errors;
+
+    if (accuracy) {
+      accuracy.textContent = total
+        ? Math.round(correct / total * 100) + "%"
+        : "100%";
+    }
+
+    return { correct, errors };
+  }
+
+  function renderPreview(typed) {
+    if (!preview) return;
+
+    const target = getTarget();
+    preview.innerHTML = "";
+
+    if (!typed.length) {
+      const placeholder = document.createElement("span");
+      placeholder.className = "placeholder-text";
+      placeholder.textContent = "Your typing will appear here...";
+      preview.appendChild(placeholder);
+      return;
+    }
+
+    for (let i = 0; i < target.length; i++) {
+      const span = document.createElement("span");
+
+      if (i < typed.length) {
+        span.textContent = typed[i];
+        span.className = typed[i] === target[i]
+          ? "correct"
+          : "wrong";
+      } else {
+        span.textContent = target[i];
+        span.className = "pending";
+      }
+
+      preview.appendChild(span);
+    }
+  }
+
+  function showExercise() {
+    clearTimeout(advanceTimer);
+    locked = false;
+
+    const target = getTarget();
+
+    if (!target) return;
+
+    if (isAlphabet) {
+      const item = alphabetWords[index];
+
+      if (targetLetter) targetLetter.textContent = item[0];
+      if (targetWord) targetWord.textContent = item[1];
+      if (wordMeaning) {
+        wordMeaning.textContent = "Type the word: " + item[2];
+      }
     } else {
-      errors++;
+      if (targetLetter) {
+        targetLetter.textContent = "LESSON " + (index + 1);
+      }
+
+      if (targetWord) {
+        targetWord.textContent = target.toUpperCase();
+      }
+
+      if (wordMeaning) {
+        wordMeaning.textContent = "Type the text shown above.";
+      }
+    }
+
+    input.disabled = false;
+    input.value = "";
+
+    renderPreview("");
+    updateStats("");
+    updateProgress();
+
+    if (feedback) {
+      feedback.textContent = "Ready? Start typing!";
+      feedback.className = "feedback";
+    }
+
+    if (nextButton) {
+      nextButton.disabled = true;
+    }
+
+    input.focus();
+  }
+
+  function finishLesson() {
+    clearTimeout(advanceTimer);
+    locked = true;
+
+    input.disabled = true;
+
+    if (targetLetter) targetLetter.textContent = "✓";
+    if (targetWord) {
+      targetWord.textContent = isAlphabet
+        ? "A-Z COMPLETED!"
+        : "LESSON COMPLETED!";
+    }
+
+    if (wordMeaning) {
+      wordMeaning.textContent = "You completed this lesson successfully.";
+    }
+
+    if (feedback) {
+      feedback.textContent = "Congratulations! Training completed.";
+      feedback.className = "feedback good";
+    }
+
+    if (nextButton) {
+      nextButton.disabled = true;
+      nextButton.textContent = "COMPLETED ✓";
+    }
+
+    if (progressText) {
+      progressText.textContent =
+        exercises.length + " / " + exercises.length;
+    }
+
+    if (progressBar) progressBar.style.width = "100%";
+  }
+
+  function moveNext() {
+    if (locked) return;
+
+    locked = true;
+    completed++;
+    updateProgress();
+
+    if (feedback) {
+      feedback.textContent = "✓ Excellent! Moving to the next exercise...";
+      feedback.className = "feedback good";
+    }
+
+    if (nextButton) {
+      nextButton.disabled = true;
+    }
+
+    advanceTimer = setTimeout(() => {
+      if (index < exercises.length - 1) {
+        index++;
+        showExercise();
+      } else {
+        finishLesson();
+      }
+    }, 650);
+  }
+
+  input.addEventListener("input", () => {
+    if (locked || input.disabled) return;
+
+    const target = getTarget();
+
+    let typed = input.value.toLowerCase();
+
+    if (typed.length > target.length) {
+      typed = typed.slice(0, target.length);
+      input.value = typed;
+    }
+
+    renderPreview(typed);
+
+    const stats = updateStats(typed);
+
+    if (typed.length === 0) {
+      if (feedback) {
+        feedback.textContent = "Ready? Start typing!";
+        feedback.className = "feedback";
+      }
+      return;
+    }
+
+    const lastIndex = typed.length - 1;
+    const lastCorrect = typed[lastIndex] === target[lastIndex];
+
+    if (feedback) {
+      if (lastCorrect) {
+        feedback.textContent = "✓ Correct! Keep going...";
+        feedback.className = "feedback good";
+      } else {
+        feedback.textContent = "✗ Incorrect letter. Correct it and continue.";
+        feedback.className = "feedback bad";
+      }
+    }
+
+    if (typed === target) {
+      moveNext();
+    }
+  });
+
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      // Manual skipping is intentionally disabled.
+      // The next exercise starts automatically after a correct answer.
+    });
+  }
+
+  if (restartButton) {
+    restartButton.addEventListener("click", () => {
+      clearTimeout(advanceTimer);
+
+      index = 0;
+      completed = 0;
+      locked = false;
+
+      if (nextButton) {
+        nextButton.textContent = "NEXT LETTER →";
+      }
+
+      showExercise();
+    });
+  }
+
+  showExercise();
+}
+
+
+/* =====================================
+   SPEED TEST ENGINE
+===================================== */
+
+function initSpeedTest() {
+  const typingInput = $("#typingInput");
+  const passageElement = $("#passage");
+
+  if (!typingInput || !passageElement) return;
+
+  const timerElement = $("#timer");
+  const wpmElement = $("#wpm");
+  const accuracyElement = $("#accuracyTest");
+  const errorsElement = $("#errorsTest");
+  const resultMessage = $("#resultMessage");
+
+  const startButton = $("#startTest");
+  const restartButton = $("#restartTest");
+  const tryAgainButton = $("#tryAgain");
+
+  const timerButtons = document.querySelectorAll("[data-time]");
+
+  const passages = [
+    "Typing is a valuable skill that helps us communicate faster and work more efficiently. Practice every day to improve your accuracy and speed.",
+    "Learning something new requires patience and regular practice. Keep your fingers on the keyboard and focus on accuracy before speed.",
+    "Technology makes our lives easier. A good typing skill helps students, developers and professionals complete their work efficiently.",
+    "Success comes from consistent effort. Practice a little every day and gradually improve your typing speed and confidence."
+  ];
+
+  let duration = 15;
+  let remaining = 15;
+  let timer = null;
+  let running = false;
+  let startTime = 0;
+  let passage = "";
+  let testCorrect = 0;
+  let testErrors = 0;
+
+  function renderPassage() {
+    passageElement.innerHTML = "";
+
+    const fragment = document.createDocumentFragment();
+
+    for (const char of passage) {
+      const span = document.createElement("span");
+      span.textContent = char;
+      fragment.appendChild(span);
+    }
+
+    passageElement.appendChild(fragment);
+  }
+
+  function colorPassage(typed) {
+    const spans = passageElement.children;
+
+    for (let i = 0; i < spans.length; i++) {
+      const element = spans[i];
+
+      element.classList.remove("correct", "wrong", "current");
+
+      if (i < typed.length) {
+        element.classList.add(
+          typed[i] === passage[i] ? "correct" : "wrong"
+        );
+      } else if (i === typed.length) {
+        element.classList.add("current");
+      }
     }
   }
 
-  const elapsed = Math.max(1, duration - timeLeft);
+  function updateStats() {
+    const elapsed = running
+      ? Math.max(0.1, (Date.now() - startTime) / 1000)
+      : Math.max(0, (duration - remaining));
 
-  const wpm = Math.round(
-    (correct / 5) / (elapsed / 60)
-  );
+    const wpm = elapsed > 0
+      ? Math.round((testCorrect / 5) / (elapsed / 60))
+      : 0;
 
-  const accuracy = typed.length
-    ? Math.round((correct / typed.length) * 100)
-    : 100;
+    const total = testCorrect + testErrors;
 
-  $("wpm").textContent = wpm;
-  $("accuracy").textContent = accuracy + "%";
-  $("errors").textContent = errors;
+    const accuracy = total
+      ? Math.round(testCorrect / total * 100)
+      : 100;
 
-  renderText(typed);
-}
+    if (wpmElement) wpmElement.textContent = wpm;
+    if (accuracyElement) {
+      accuracyElement.textContent = accuracy + "%";
+    }
+    if (errorsElement) errorsElement.textContent = testErrors;
+    if (timerElement) timerElement.textContent = remaining;
+  }
 
-function finishTest() {
-  clearInterval(timer);
+  function resetTest() {
+    clearInterval(timer);
+    timer = null;
+    running = false;
 
-  timer = null;
-  started = false;
+    testCorrect = 0;
+    testErrors = 0;
+    remaining = duration;
 
-  $("typingInput").disabled = true;
+    typingInput.value = "";
+    typingInput.disabled = true;
 
-  $("result").hidden = false;
+    if (resultMessage) resultMessage.textContent = "";
 
-  $("resultMessage").textContent =
-    `Your typing speed is ${$("wpm").textContent} WPM with ${$("accuracy").textContent} accuracy and ${$("errors").textContent} errors.`;
+    updateStats();
+  }
 
-  $("startTest").textContent = "Start Again";
-}
+  function endTest() {
+    if (!running) return;
 
-function resetTest() {
-  clearInterval(timer);
+    clearInterval(timer);
+    timer = null;
+    running = false;
 
-  timer = null;
-  started = false;
-
-  timeLeft = duration;
-  passage = getPassage();
-
-  $("time").textContent = duration;
-  $("wpm").textContent = "0";
-  $("accuracy").textContent = "100%";
-  $("errors").textContent = "0";
-
-  $("typingInput").value = "";
-  $("typingInput").disabled = true;
-
-  $("result").hidden = true;
-  $("startTest").textContent = "Start Test";
-
-  renderText();
-}
-
-function startTest() {
-  if (started) return;
-
-  resetTest();
-
-  started = true;
-
-  $("typingInput").disabled = false;
-  $("typingInput").focus();
-
-  $("startTest").textContent = "Testing...";
-
-  timer = setInterval(() => {
-    timeLeft--;
-
-    $("time").textContent = timeLeft;
+    typingInput.disabled = true;
 
     updateStats();
 
-    if (timeLeft <= 0) {
-      finishTest();
+    if (resultMessage) {
+      resultMessage.textContent =
+        "Test completed! WPM: " +
+        (wpmElement ? wpmElement.textContent : "0") +
+        " | Accuracy: " +
+        (accuracyElement ? accuracyElement.textContent : "100%");
     }
-  }, 1000);
+  }
+
+  function startTest() {
+    resetTest();
+
+    passage = passages[
+      Math.floor(Math.random() * passages.length)
+    ];
+
+    renderPassage();
+    colorPassage("");
+
+    remaining = duration;
+    running = true;
+    startTime = Date.now();
+
+    typingInput.disabled = false;
+    typingInput.value = "";
+    typingInput.focus();
+
+    updateStats();
+
+    timer = setInterval(() => {
+      const elapsedSeconds = Math.floor(
+        (Date.now() - startTime) / 1000
+      );
+
+      remaining = Math.max(0, duration - elapsedSeconds);
+
+      updateStats();
+
+      if (remaining <= 0) {
+        endTest();
+      }
+    }, 200);
+  }
+
+  typingInput.addEventListener("input", () => {
+    if (!running) return;
+
+    const typed = typingInput.value.slice(0, passage.length);
+
+    if (typingInput.value !== typed) {
+      typingInput.value = typed;
+    }
+
+    testCorrect = 0;
+    testErrors = 0;
+
+    for (let i = 0; i < typed.length; i++) {
+      if (typed[i] === passage[i]) {
+        testCorrect++;
+      } else {
+        testErrors++;
+      }
+    }
+
+    colorPassage(typed);
+    updateStats();
+
+    if (typed.length >= passage.length) {
+      endTest();
+    }
+  });
+
+  if (startButton) {
+    startButton.addEventListener("click", startTest);
+  }
+
+  if (restartButton) {
+    restartButton.addEventListener("click", startTest);
+  }
+
+  if (tryAgainButton) {
+    tryAgainButton.addEventListener("click", startTest);
+  }
+
+  timerButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      if (running) return;
+
+      const selectedTime = Number(button.dataset.time);
+
+      if (![15, 30, 60].includes(selectedTime)) return;
+
+      duration = selectedTime;
+      remaining = duration;
+
+      timerButtons.forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      updateStats();
+    });
+  });
+
+  typingInput.disabled = true;
+  updateStats();
 }
 
-$("typingInput").addEventListener("input", () => {
-  if (!started) return;
 
-  updateStats();
+/* =====================================
+   SAFE PAGE INITIALIZATION
+===================================== */
 
-  if ($("typingInput").value.length >= passage.length) {
-    finishTest();
-  }
+document.addEventListener("DOMContentLoaded", () => {
+  initLearning();
+  initSpeedTest();
 });
-
-document.querySelectorAll("[data-time]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("[data-time]").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    duration = Number(button.dataset.time);
-
-    resetTest();
-  });
-});
-
-$("startTest").addEventListener("click", startTest);
-
-$("restartTest").addEventListener("click", resetTest);
-
-
-// ===================================
-// 4. INITIALIZE WEBSITE
-// ===================================
-
-resetTest();
-
-console.log("KRISHNA TYPE website loaded successfully!");
