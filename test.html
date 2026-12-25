@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030b16">
+  <title>Typing Speed Test | KRISHNA TYPE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">KRISHNA<span>_TYPE</span></a>
+  <a class="back" href="index.html">← HOME</a>
+</header>
+
+<main class="test-container">
+
+  <section class="test-heading">
+    <div class="eyebrow">[ MISSION 02 / PERFORMANCE TEST ]</div>
+    <h1>SPEED <span style="color:#38bdf8">CHALLENGE_</span></h1>
+    <p>How fast can your fingers move?</p>
+  </section>
+
+  <section class="test-card">
+
+    <div class="timer-options">
+      <button class="active" data-time="15" type="button">15 SEC</button>
+      <button data-time="30" type="button">30 SEC</button>
+      <button data-time="60" type="button">60 SEC</button>
+    </div>
+
+    <div class="test-stats">
+      <div>
+        <strong id="timer">15</strong>
+        <span>TIME</span>
+      </div>
+      <div>
+        <strong id="wpm">0</strong>
+        <span>WPM</span>
+      </div>
+      <div>
+        <strong id="accuracyTest">100%</strong>
+        <span>ACCURACY</span>
+      </div>
+      <div>
+        <strong id="errorsTest">0</strong>
+        <span>ERRORS</span>
+      </div>
+    </div>
+
+    <div id="passage">
+      Select a duration and press START TEST.
+    </div>
+
+    <textarea
+      id="typingInput"
+      placeholder="Press START TEST to begin..."
+      disabled
+      autocapitalize="off"
+      autocomplete="off"
+      spellcheck="false"
+    ></textarea>
+
+    <div class="test-buttons">
+      <button id="startTest" type="button">START TEST →</button>
+      <button id="restartTest" type="button">RESTART ↻</button>
+    </div>
+
+    <div id="resultMessage" class="result-message" aria-live="polite"></div>
+
+    <div class="test-buttons">
+      <button id="tryAgain" type="button">TRY AGAIN →</button>
+    </div>
+
+  </section>
+</main>
+
+<footer>KRISHNA_TYPE // PERFORMANCE TERMINAL</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
