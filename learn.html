@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRISHNA TYPE | Learn Typing</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .learn-wrap {
+      width: min(1050px, 94%);
+      margin: 45px auto;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .learn-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    
+    .learn-heading h1 {
+      font-size: clamp(27px, 5vw, 42px);
+    }
+    
+    .learn-heading p {
+      color: #8da8c8;
+      line-height: 1.7;
+    }
+    
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    
+    .lesson-card {
+      display: block;
+      text-decoration: none;
+      color: white;
+      background: rgba(12, 25, 48, .9);
+      border: 1px solid #38bdf83d;
+      border-radius: 16px;
+      padding: 23px;
+      min-height: 175px;
+      transition: .25s;
+      box-shadow: 0 0 18px #0284c711;
+    }
+    
+    .lesson-card:hover {
+      transform: translateY(-6px);
+      border-color: #67e8f9;
+      box-shadow: 0 0 25px #38bdf844;
+    }
+    
+    .lesson-icon {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+    
+    .lesson-card h2 {
+      color: #67e8f9;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    
+    .lesson-card p {
+      color: #8da8c8;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    
+    .lesson-open {
+      display: inline-block;
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 12px;
+      letter-spacing: 1px;
+    }
+    
+    .learn-footer {
+      margin-top: 30px;
+      text-align: center;
+    }
+    
+    .test-link {
+      display: inline-block;
+      padding: 14px 25px;
+      border-radius: 9px;
+      background: #38bdf8;
+      color: #04111e;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    
+    @media(max-width:700px) {
+      .lesson-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      
+      .lesson-card {
+        padding: 16px;
+        min-height: 165px;
+      }
+    }
+    
+    @media(max-width:380px) {
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header class="topbar">
+    <a class="logo" href="index.html">
+      KRISHNA<span>_TYPE</span>
+    </a>
+    <a class="back" href="index.html">← Home</a>
+  </header>
+  
+  <main class="learn-wrap">
+    
+    <section class="learn-heading">
+      <p class="eyebrow">YOUR TYPING JOURNEY STARTS HERE</p>
+      <h1>LEARN <span style="color:#38bdf8">TYPING</span></h1>
+      <p>
+        Learn touch typing step by step.<br>
+        Practice with correct finger placement and improve your accuracy.
+      </p>
+    </section>
+    
+    <section class="lesson-grid">
+      
+      <a href="lesson.html?type=alphabet" class="lesson-card">
+        <div class="lesson-icon">🔤</div>
+        <h2>A–Z ALPHABET</h2>
+        <p>Learn all 26 English letters with blinking keyboard keys and finger guidance.</p>
+        <span class="lesson-open">START LEARNING →</span>
+      </a>
+      
+      <a href="lesson.html?type=home" class="lesson-card">
+        <div class="lesson-icon">⌨️</div>
+        <h2>HOME ROW</h2>
+        <p>Learn ASDF and JKL keys. Build the foundation of touch typing.</p>
+        <span class="lesson-open">START LEARNING →</span>
+      </a>
+      
+      <a href="lesson.html?type=top" class="lesson-card">
+        <div class="lesson-icon">⬆️</div>
+        <h2>TOP ROW</h2>
+        <p>Practice QWERTYUIOP and learn the correct finger positions.</p>
+        <span class="lesson-open">START LEARNING →</span>
+      </a>
+      
+      <a href="lesson.html?type=bottom" class="lesson-card">
+        <div class="lesson-icon">⬇️</div>
+        <h2>BOTTOM ROW</h2>
+        <p>Practice ZXCVBNM and improve your finger movement.</p>
+        <span class="lesson-open">START LEARNING →</span>
+      </a>
+      
+      <a href="lesson.html?type=words" class="lesson-card">
+        <div class="lesson-icon">📖</div>
+        <h2>WORD PRACTICE</h2>
+        <p>Practice common English words and increase typing confidence.</p>
+        <span class="lesson-open">START LEARNING →</span>
+      </a>
+      
+      <a href="lesson.html?type=sentences" class="lesson-card">
+        <div class="lesson-icon">📝</div>
+        <h2>SENTENCE PRACTICE</h2>
+        <p>Type complete sentences and improve your real-world typing skills.</p>
+        <span class="lesson-open">START LEARNING →</span>
+      </a>
+      
+      <a href="lesson.html?type=numbers" class="lesson-card">
+        <div class="lesson-icon">🔢</div>
+        <h2>NUMBER PRACTICE</h2>
+        <p>Learn number-row keys and practice typing numbers accurately.</p>
+        <span class="lesson-open">START LEARNING →</span>
+      </a>
+      
+      <a href="lesson.html?type=symbols" class="lesson-card">
+        <div class="lesson-icon">⚡</div>
+        <h2>SYMBOL PRACTICE</h2>
+        <p>Practice keyboard symbols and special characters.</p>
+        <span class="lesson-open">START LEARNING →</span>
+      </a>
+      
+    </section>
+    
+    <section class="learn-footer">
+      <p style="color:#8da8c8;font-size:13px;margin-bottom:15px">
+        Ready to test your typing speed?
+      </p>
+      <a href="test.html" class="test-link">START TYPING TEST →</a>
+    </section>
+    
+  </main>
+  
+</body>
+
+</html>
