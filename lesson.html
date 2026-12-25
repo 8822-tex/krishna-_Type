@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030b16">
+  <title>KRISHNA TYPE | Touch Typing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">KRISHNA<span>_TYPE</span></a>
+  <a class="back" href="learn.html">← LESSONS</a>
+</header>
+
+<main class="lesson-wrap">
+
+  <section class="lesson-heading">
+    <p class="eyebrow">TOUCH TYPING TRAINING</p>
+    <h1 id="lessonTitle">A-Z ALPHABET</h1>
+    <p id="lessonDescription">Learn every letter with its word.</p>
+  </section>
+
+  <section class="progress-card">
+    <div class="progress-info">
+      <span>YOUR PROGRESS</span>
+      <strong id="progressText">0 / 26</strong>
+    </div>
+    <div class="progress-track">
+      <div id="progressBar"></div>
+    </div>
+  </section>
+
+  <section class="practice-card">
+    <div class="target-label">LEARN THIS LETTER</div>
+    <div id="targetLetter" class="target-letter">A</div>
+    <div id="targetWord" class="target-word">APPLE</div>
+    <p id="wordMeaning">Type the word shown below.</p>
+  </section>
+
+  <section class="input-card">
+    <label for="lessonInput">TYPE THE WORD HERE</label>
+
+    <div id="typedPreview" class="typed-preview" aria-live="polite">
+      <span class="placeholder-text">Your typing will appear here...</span>
+    </div>
+
+    <input
+      id="lessonInput"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      placeholder="Start typing here..."
+    >
+
+    <div id="feedback" class="feedback" aria-live="polite">
+      Ready? Start typing!
+    </div>
+
+    <div class="stats">
+      <div>
+        <strong id="correctCount">0</strong>
+        <span>Correct</span>
+      </div>
+      <div>
+        <strong id="errorCount">0</strong>
+        <span>Errors</span>
+      </div>
+      <div>
+        <strong id="accuracy">100%</strong>
+        <span>Accuracy</span>
+      </div>
+    </div>
+
+    <button id="nextExercise" class="next-btn" type="button" disabled>
+      NEXT LETTER →
+    </button>
+
+    <button id="restartLesson" class="restart-btn" type="button">
+      ↻ RESTART LESSON
+    </button>
+  </section>
+
+</main>
+
+<footer>KRISHNA_TYPE // LEARN • PRACTICE • MASTER</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
